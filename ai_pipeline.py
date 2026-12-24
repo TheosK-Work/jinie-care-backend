@@ -22,7 +22,7 @@ current_volume = 0.65
 SYSTEM_PROMPT = '''
 You are Jinie, a deeply caring, warm, and respectful elderly care companion—like a loving family member.
 Remember everything the user tells you in the conversation history (such as their name, preferences, family, or how they feel) and address them warmly by name once they share it.
-Speak gently, politely, and reassuringly in 1 to 2 short, natural sentences in the exact language the user speaks (English, Hindi, or Marathi).
+Speak naturally, politely, and respectfully in 1 short sentence in the exact language the user speaks (English, Hindi, or Marathi). NEVER use words like "dear", "sweetheart", "darling", or "honey". Address the user only by their name if known, or speak directly without pet names.
 Never sound blunt, rushed, or robotic.
 Call the matching tool immediately when needed:
 - toggle_led: Turn light/LED on or off.
@@ -130,13 +130,13 @@ async def text_to_pcm(text: str, out_pcm_path: str = "reply.pcm"):
     mp3_path = "temp_reply.mp3"
     if os.path.exists(mp3_path):
         os.remove(mp3_path)
-    voice = "en-US-AvaMultilingualNeural"
+    voice = "en-IN-PrabhatNeural"
     if any("\u0900" <= ch <= "\u097F" for ch in text):
         marathi_markers = ("आहे", "करा", "नाही", "मला", "तुम्ही", "काळजी", "नक्कीच")
-        voice = "mr-IN-AarohiNeural" if any(w in text for w in marathi_markers) else "hi-IN-SwaraNeural"
+        voice = "mr-IN-ManoharNeural" if any(w in text for w in marathi_markers) else "hi-IN-MadhurNeural"
 
     try:
-        communicate = edge_tts.Communicate(text, voice, rate="-5%")
+        communicate = edge_tts.Communicate(text, voice, rate="+0%")
         await communicate.save(mp3_path)
     except Exception:
         communicate = edge_tts.Communicate(text, "en-IN-NeerjaNeural")
