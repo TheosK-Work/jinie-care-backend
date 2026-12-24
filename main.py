@@ -1,4 +1,4 @@
-﻿import wave
+import wave
 import math
 import struct
 import asyncio
@@ -142,8 +142,8 @@ async def audio_websocket(websocket: WebSocket):
                 pcm_path = await text_to_pcm(reply_text)
                 with open(pcm_path, "rb") as f:
                     pcm_bytes = f.read()
-                for i in range(0, len(pcm_bytes), 4096):
-                    await websocket.send_bytes(pcm_bytes[i:i+4096])
+                for i in range(0, len(pcm_bytes), 1024):
+                    await websocket.send_bytes(pcm_bytes[i:i+1024])
                 await websocket.send_json({"user": user_text, "reply": reply_text, "actions": actions, "awake": awake_mode})
     except WebSocketDisconnect:
         print(">>> ESP32 disconnected")

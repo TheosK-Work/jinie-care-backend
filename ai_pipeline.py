@@ -17,7 +17,7 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and "your_" not in SUPABASE_URL else None
 
 local_history = []
-current_volume = 0.35
+current_volume = 0.65
 
 SYSTEM_PROMPT = '''
 You are Jinie, a deeply caring, warm, and respectful elderly care companion—like a loving family member.
